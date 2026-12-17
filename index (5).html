@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kezek: online queue for TsON</title>
+  <meta name="claude:search" content="Kezek is an online queue page for a passport centre. A visitor takes a numbered ticket, sees the wait time and the waiting list, and staff mark tickets as served. Cream, red and gold ethno style.">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="tunduk" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round">
+      <circle cx="50" cy="50" r="30" stroke-width="5"/>
+      <path stroke-width="3" d="M22 40Q50 58 78 40M21 50Q50 68 79 50M22 60Q50 76 76 62M40 22Q58 50 40 78M50 21Q68 50 50 79M60 23Q76 50 60 77"/>
+      <path stroke-width="4" d="M50 3v11M50 86v11M3 50h11M86 50h11M17 17l8 8M75 75l8 8M83 17l-8 8M25 75l-8 8M32 7l4 10M64 83l4 10M68 7l-4 10M36 83l-4 10M7 32l10 4M83 64l10 4M93 32l-10 4M17 64l-10 4"/>
+    </symbol>
+  </svg>
+
+  <header class="top">
+    <a class="brand" href="#"><svg><use href="#tunduk"/></svg> Kezek</a>
+    <nav>
+      <a href="#join">Take a ticket</a>
+      <a href="#queue">Queue</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <svg class="hero-sun" aria-hidden="true"><use href="#tunduk"/></svg>
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">Passport Centre (TsON)</p>
+        <h1>Your turn, without the long line</h1>
+        <p class="lead">Take a number online, see how long you will wait and come on time. Elderly and pregnant people go first.</p>
+        <a class="cta" href="#join">Get my number</a>
+      </div>
+
+      <section class="ticket" aria-labelledby="nowTitle">
+        <h2 id="nowTitle">Now serving</h2>
+        <p id="now" class="big">–</p>
+        <p id="nowName">Loading...</p>
+        <button id="served" type="button" hidden>Served (staff)</button>
+      </section>
+    </div>
+  </div>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <p id="banner" class="banner" role="alert" hidden>Long queue</p>
+    <p id="mode" class="note" hidden>Demo mode: tickets are saved only in this browser.</p>
+
+    <ul class="steps">
+      <li><b>1</b><span><strong>Take a ticket</strong>Enter your name and choose a service.</span></li>
+      <li><b>2</b><span><strong>Watch the queue</strong>About 10 minutes for each person before you.</span></li>
+      <li><b>3</b><span><strong>Come on time</strong>Go to the window when your number is shown.</span></li>
+    </ul>
+
+    <div class="grid">
+      <section class="card" id="join">
+        <h2>Take a ticket</h2>
+        <form id="form" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" type="text" maxlength="50" autocomplete="name" placeholder="For example, Aisuluu">
+
+          <label for="service">Service</label>
+          <select id="service">
+            <option value="">Choose a service</option>
+            <option>ID card</option>
+            <option>Foreign passport</option>
+            <option>Address registration</option>
+            <option>Certificate</option>
+          </select>
+
+          <label class="check" for="priority">
+            <input id="priority" type="checkbox">
+            <span>I am elderly or pregnant (I go first)</span>
+          </label>
+
+          <button id="take" type="submit">Get my number</button>
+        </form>
+        <p id="message" aria-live="polite"></p>
+      </section>
+
+      <section class="card" id="queue">
+        <h2>Waiting list</h2>
+        <p id="state">Loading...</p>
+        <ol id="list"></ol>
+      </section>
+    </div>
+  </main>
+
+  <div class="ornament" aria-hidden="true"></div>
+  <footer>
+    <svg aria-hidden="true"><use href="#tunduk"/></svg>
+    <p>Made by Aimen Kudaybergenov</p>
+  </footer>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

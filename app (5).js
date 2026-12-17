@@ -1,6 +1,6 @@
 // Paste your Supabase values here (only the publishable / anon key!)
-const SUPABASE_URL = "";
-const SUPABASE_KEY = "";
+const SUPABASE_URL = "https://veyxpwroeeojdskozthm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_SLpvjWlWfGzYcfurphIJoQ_SBfZC_8M";
 
 const DEMO = !SUPABASE_URL || !SUPABASE_KEY;
 const el = (id) => document.getElementById(id);

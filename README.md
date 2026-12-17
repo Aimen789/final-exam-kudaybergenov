@@ -24,3 +24,5 @@ Prompts:
 3. Help me connect Supabase and publish the site on GitHub Pages.
 
 One mistake of the AI: in the new design the step numbers were shown sideways, and it was fixed.
+
+
